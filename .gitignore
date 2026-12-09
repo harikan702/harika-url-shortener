@@ -1,0 +1,10 @@
+target/
+dist/
+.tools/
+.m2/
+data/
+work/
+.env
+*.log
+.idea/
+*.iml

@@ -1,0 +1,28 @@
+server:
+  address: 127.0.0.1
+  port: ${PORT:8080}
+spring:
+  application:
+    name: harika-url-shortener
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/harika;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH}
+    username: ${DB_USER:sa}
+    password: ${DB_PASSWORD:}
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  mvc:
+    problemdetails:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+app:
+  base-url: ${BASE_URL:http://localhost:8080}
+  author-password: ${AUTHOR_PASSWORD:local-author-change-me}
+  reviewer-password: ${REVIEWER_PASSWORD:local-reviewer-change-me}
+  agent-url: ${AGENT_URL:}
+  agent-model: ${AGENT_MODEL:}
+  agent-key: ${AGENT_API_KEY:}

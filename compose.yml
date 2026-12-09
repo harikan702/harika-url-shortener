@@ -1,0 +1,19 @@
+name: harika-url-shortener
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: harika_url_shortener
+      POSTGRES_USER: harika
+      POSTGRES_PASSWORD: ${HARIKA_DB_PASSWORD:?Set HARIKA_DB_PASSWORD before starting PostgreSQL}
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - harika-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U harika -d harika_url_shortener"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+volumes:
+  harika-data:
